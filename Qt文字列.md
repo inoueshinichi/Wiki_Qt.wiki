@@ -3,6 +3,9 @@
 
 ## 文字列リテラルのQStringへの変換
 + tr()
++ QString::fromLocal8bit()
++ QString::fromLatin1()
++ QString::fromUtf8()
 ```
 QString str1 = tr("日本語など");
 QString str2 = QString::fromLocal8bit("日本語など"); // Systemロケールで定義された文字コード (WindowsだとShift-JIS, その他は, UTF-8)
