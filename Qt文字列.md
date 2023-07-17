@@ -41,7 +41,7 @@ Shift-JIS(ロケールの文字コード@システムレベルでUTF-8にもで�
 const char* str1 = "あいう"; // to Shift-JIS
 const char* str2 = "\u3042\u3044\u3046"; // to Shift-JIS
 const char* str3 = "\xE3\x81\x82\xE3\x81\x84\xE3\x81\x86"; // to UTF-8
-
+```
 
 ## QtCreatorとUTF-8
 + VisualStudiodeでUTF-8なソースファイルのビルドにはファイルの先頭にBOM(いわゆるBOM付きUTF-8)が埋め込まれている必要がある.
