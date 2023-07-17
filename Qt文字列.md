@@ -54,3 +54,18 @@ const char* str3 = "\xE3\x81\x82\xE3\x81\x84\xE3\x81\x86"; // to UTF-8
 また、編集中のファイルに対しては右クリックからコンテキストメニューを表示して、
 「保存時に UTF-8 BOM を追加」を選択することで UTF-8 BOM を追加することができる。
 ```
+
+## qPrintable()関数
++ qDebug()関数は便利だが, `operator<<()`を利用するには, `qdebug.h`あるいは`<Qdebug>`をインクルードする必要がある.
++ `qDebug(const char* fmt, ...)`や`QString::sprintf(const char* fmt, ...)`で受け付ける%s文字列は, char*であり, QStringではないため, `qstring.toLocal8bit().constData()`を用いて, QStringからconst char*に変換する必要がある.
++ qPrintable()は, toLocal8bit().constData()を一気に実行してくれる.
++ しかし, qDebug()やQString::sprintf()の引数は, フォーマットはLatin1, %sに対応するのはUTF-8である必要がある. そのため, 日本語版WindowsでqPrintable()を使用すると%sがShift-JISになり, 逆に文字化けの原因となるので注意が必要.
+
+
+## C++11の文字列リテラル
++ C++11以降では, UTF-8の文字列リテラルが定義された.
++ これが一番スマートな文字列のリテラル表現.
++ VisualStudioのサポートが不明(されてないかも)
+```
+const char* str = u"あいう"; // to UTF-8
+```
